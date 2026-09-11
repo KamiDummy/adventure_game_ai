@@ -12,3 +12,11 @@ class StoryNodeBase(BaseModel):
     content: str
     is_ending: bool = False
     is_winning_ending: bool = False
+
+
+class CompleteStoryNodeResponse(StoryNodeBase):
+    id: int
+    options: List[StoryOptionsSchema] = []
+
+    class Config:
+        from_attributes = True
