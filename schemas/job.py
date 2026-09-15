@@ -9,7 +9,7 @@ class StoryJobBase(BaseModel):
 
 class StoryJobResponse(BaseModel):
     job_id: int
-    status = str
+    status: str
     created_at: datetime
     story_id: Optional[datetime] = None
     error: Optional[str] = None
