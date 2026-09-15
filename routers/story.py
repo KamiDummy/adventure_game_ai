@@ -39,7 +39,9 @@ def create_story(
     )
     db.add(job)
     db.commit()
-    # TODO: add background tasks, generate story
+    background_tasks.add_task(
+        generate_story_task, job_id=job_id, theme=request.theme, session_id=session_id
+    )
     return job
 
 
