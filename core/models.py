@@ -18,3 +18,8 @@ class StoryNodeLLM(BaseModel):
     options: Optional[List[StoryOptionLLM]] = Field(
         default=None, description="the options for this node"
     )
+
+
+class StoryLLMResponse(BaseModel):
+    title: str = Field(description="The title of the story")
+    rootNode: StoryNodeLLM = Field(description="the root node of the story")
