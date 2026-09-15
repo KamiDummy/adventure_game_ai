@@ -41,3 +41,31 @@ def create_story(
     db.commit()
     # TODO: add background tasks, generate story
     return job
+
+
+def generate_story_task(job_id: str, theme: str, session_id: str):
+    db = SessionLocal()
+
+    try:
+        job = db.query(StoryJob).filter(StoryJob.job_id == job_id).first()
+
+        if not job:
+            return
+
+        try:
+            job.status = "processing"  # type: ignore
+            db.commit()
+
+            story = {}  # todo: generate story
+
+            job.story_id = 1  # type: ignore
+            job.status = "completed"  # type: ignore
+            job.completed_at = datetime.now()  # type: ignore
+            db.commit()
+        except Exception as e:
+            job.status = "failed"  # type: ignore
+            job.completed_at = datetime.now()  # type: ignore
+            job.error = str(e)  # type: ignore
+            db.commit()
+    finally:
+        db.close()
