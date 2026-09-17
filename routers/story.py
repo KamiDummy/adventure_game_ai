@@ -13,6 +13,7 @@ from schemas.story import (
     CreateStoryRequest,
 )
 from schemas.job import StoryJobResponse
+from core.story_generator import StoryGenerator
 
 router = APIRouter(prefix="/stories", tags=["stories"])
 
@@ -58,9 +59,9 @@ def generate_story_task(job_id: str, theme: str, session_id: str):
             job.status = "processing"  # type: ignore
             db.commit()
 
-            story = {}  # TODO: generate story
+            story = StoryGenerator.generate_story(db, session_id, theme)
 
-            job.story_id = 1  # type: ignore
+            job.story_id = story.id  # type: ignore
             job.status = "completed"  # type: ignore
             job.completed_at = datetime.now()  # type: ignore
             db.commit()

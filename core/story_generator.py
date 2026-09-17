@@ -1,5 +1,4 @@
 from sqlalchemy.orm import Session
-from core.config import settings
 from langchain_openai import ChatOpenAI
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import PydanticOutputParser
@@ -7,6 +6,9 @@ from langchain_core.output_parsers import PydanticOutputParser
 from core.prompts import STORY_PROMPT
 from models.story import Story, StoryNode
 from core.models import StoryNodeLLM, StoryLLMResponse
+from dotenv import load_dotenv
+
+load_dotenv()
 
 
 class StoryGenerator:
@@ -58,13 +60,13 @@ class StoryGenerator:
                 if hasattr(node_data, "content")
                 else node_data["content"]
             ),
-            root=is_root,
-            ending=(
+            is_root=is_root,
+            is_ending=(
                 node_data.isEnding
                 if hasattr(node_data, "isEnding")
                 else node_data["isEnding"]
             ),
-            winning_ending=(
+            is_winning_ending=(
                 node_data.isWinningEnding
                 if hasattr(node_data, "isWinningEnding")
                 else node_data["isWinningEnding"]
