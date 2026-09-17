@@ -12,7 +12,7 @@ class StoryOptionLLM(BaseModel):
 class StoryNodeLLM(BaseModel):
     content: str = Field(description="the main content of the story node")
     isEnding: bool = Field(description="whether this node is an ending node")
-    isWinningNode: bool = Field(
+    isWinningEnding: bool = Field(
         description="whether this node is a winning ending node"
     )
     options: Optional[List[StoryOptionLLM]] = Field(
