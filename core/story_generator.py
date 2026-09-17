@@ -3,9 +3,9 @@ from langchain_openai import ChatOpenAI
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import PydanticOutputParser
 
-from core.prompts import STORY_PROMPT
+from backend.backend.core.prompts import STORY_PROMPT
 from models.story import Story, StoryNode
-from core.models import StoryNodeLLM, StoryLLMResponse
+from backend.backend.core.models import StoryNodeLLM, StoryLLMResponse
 from dotenv import load_dotenv
 
 load_dotenv()
