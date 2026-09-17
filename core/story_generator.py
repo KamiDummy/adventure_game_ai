@@ -36,7 +36,7 @@ class StoryGenerator:
         if hasattr(raw_response, "content"):
             response_text = raw_response.content
 
-        story_structure = story_parser.parse(str(response_text))
+        story_structure = story_parser.parse(response_text)
         story_db = Story(title=story_structure.title, session_id=session_id)
         db.add(story_db)
         db.flush()
