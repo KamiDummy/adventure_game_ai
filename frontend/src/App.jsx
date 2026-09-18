@@ -13,7 +13,7 @@ function App() {
         <main>
           <Routes>
             <Route path={"/story/:id"} element={<StoryLoader></StoryLoader>}></Route>
-            <Route path={"/"} element={StoryGenerator}></Route>
+            <Route path={"/"} element={<StoryGenerator></StoryGenerator>}></Route>
           </Routes>
         </main>
       </div>

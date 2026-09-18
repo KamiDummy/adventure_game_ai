@@ -1,9 +1,9 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
-import ThemeInput from "./ThemeInput";
-import LoadingStatus from "./LoadingStatus";
-import { API_BASE_URL } from "../util";
+import ThemeInput from "./ThemeInput.jsx";
+import LoadingStatus from "./LoadingStatus.jsx";
+import { API_BASE_URL } from "../util.js";
 
 function StoryGenerator() {
   const navigate = useNavigate();
@@ -35,7 +35,7 @@ function StoryGenerator() {
     setTheme(theme);
 
     try {
-      const response = await axios.get(`${API_BASE_URL}/story/create`, { theme });
+      const response = await axios.post(`${API_BASE_URL}/stories/create`, { theme });
       const { job_id, status } = response.data;
       setJobId(job_id);
       setJobStatus(status);
@@ -43,7 +43,7 @@ function StoryGenerator() {
       pollJobStatus(job_id);
     } catch (e) {
       setLoading(false);
-      setError(`Failed to generate a story: ${e.message}`);
+      setError(`Failed to generate story: ${e.message}`);
     }
   };
 
@@ -56,11 +56,11 @@ function StoryGenerator() {
       if (status === "completed" && story_id) {
         fetchStory(story_id);
       } else if (status === "failed" || jobError) {
-        setError(jobError || "failed to generate story");
+        setError(jobError || "Failed to generate story");
         setLoading(false);
       }
     } catch (e) {
-      if (e.response?.status != 404) {
+      if (e.response?.status !== 404) {
         setError(`Failed to check story status: ${e.message}`);
         setLoading(false);
       }
@@ -95,10 +95,11 @@ function StoryGenerator() {
         </div>
       )}
 
-      {!jobId && !error && !loading && <ThemeInput onSubmit={generateStory}></ThemeInput>}
+      {!jobId && !error && !loading && <ThemeInput onSubmit={generateStory} />}
 
-      {loading && <LoadingStatus theme={"story"}></LoadingStatus>}
+      {loading && <LoadingStatus theme={theme} />}
     </div>
   );
 }
+
 export default StoryGenerator;

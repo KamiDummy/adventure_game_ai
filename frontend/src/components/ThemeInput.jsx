@@ -23,7 +23,7 @@ function ThemeInput({ onSubmit }) {
             type="text"
             className={error ? "error" : ""}
             value={theme}
-            onChange={(e) => setTheme(e.value)}
+            onChange={(e) => setTheme(e.target.value)}
             placeholder="pirates"
           />
           {error && <p className="error-text">{error}</p>}
