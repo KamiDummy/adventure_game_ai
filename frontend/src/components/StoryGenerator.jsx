@@ -101,3 +101,4 @@ function StoryGenerator() {
     </div>
   );
 }
+export default StoryGenerator;
