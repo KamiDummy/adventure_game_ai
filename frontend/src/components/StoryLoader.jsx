@@ -37,7 +37,7 @@ function StoryLoader() {
     navigate("/");
   };
   if (loading) {
-    return <LoadingStatus theme={"story"}></LoadingStatus>;
+    return <LoadingStatus theme={story}></LoadingStatus>;
   }
   if (error) {
     return (
