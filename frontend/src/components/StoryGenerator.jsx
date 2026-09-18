@@ -13,6 +13,40 @@ function StoryGenerator() {
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
 
+  useEffect(() => {
+    let pollInterval;
+
+    if (jobId && jobStatus === "processing") {
+      pollInterval = setInterval(() => {
+        pollJobStatus(jobId);
+      }, 5000);
+    }
+
+    return () => {
+      if (pollInterval) {
+        clearInterval(pollInterval);
+      }
+    };
+  }, [jobId, jobStatus]);
+
+  const generateStory = async (theme) => {
+    setLoading(true);
+    setError(null);
+    setTheme(theme);
+
+    try {
+      const response = await axios.get(`${API_BASE_URL}/story/create`, { theme });
+      const { job_id, status } = response.data;
+      setJobId(job_id);
+      setJobStatus(status);
+
+      pollJobStatus(job_id);
+    } catch (e) {
+      setLoading(false);
+      setError(`Failed to generate a story: ${e.message}`);
+    }
+  };
+
   const pollJobStatus = async (id) => {
     try {
       const response = await axios.get(`${API_BASE_URL}/jobs/${id}`);
